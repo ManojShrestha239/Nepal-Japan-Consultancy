@@ -1,0 +1,49 @@
+# .dockerignore - Exclude files from Docker build context
+# This speeds up builds and reduces image size by not copying unnecessary files
+
+# Node modules (will be installed fresh in container)
+node_modules
+npm-debug.log
+yarn-error.log
+package-lock.json
+pnpm-lock.yaml
+
+# Git files and directories (not needed in container)
+.git
+.gitignore
+.gitattributes
+
+# Development and IDE files (local tooling, not needed in container)
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+.env.local
+.env.*.local
+
+# Build outputs and dist (will be generated in container)
+dist
+build
+
+# Documentation and other non-essential files
+README.md
+CONTRIBUTING.md
+LICENSE
+docs/
+
+# Test coverage and reports
+coverage
+.nyc_output
+
+# Docker files themselves (don't need to copy into image)
+Dockerfile
+Dockerfile.dev
+docker-compose.yml
+.dockerignore
+
+# CI/CD configuration
+.github
+.gitlab-ci.yml
+.travis.yml

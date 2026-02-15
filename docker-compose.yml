@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  app:
+    # Service name for the development container
+    build:
+      # Build context is the project root directory
+      context: .
+      # Use the development Dockerfile
+      dockerfile: Dockerfile.dev
+    
+    container_name: nepal-japan-dev
+    
+    # Ports mapping: host_port:container_port
+    # Maps localhost:3000 to container's 3000 where Vite runs
+    ports:
+      - "3000:3000"
+    
+    # Volume mounts for live reload
+    volumes:
+      # Mount entire project directory for live code updates
+      # Changes in your code trigger Vite's hot refresh automatically
+      - .:/app
+      
+      # Exclude node_modules from host mount to avoid conflicts
+      # This uses the container's node_modules, not the host's
+      - /app/node_modules
+      
+      # Mount .env file separately if it exists (optional)
+      # Create a .env file in project root with your GEMINI_API_KEY
+      - ./.env:/app/.env:ro
+    
+    # Environment variables for development
+    environment:
+      # Node environment identifies this as development (enables source maps, debugging)
+      NODE_ENV: development
+      
+      # Vite should handle watching and hot reload by default
+      # Explicitly set these if you need to override defaults
+      VITE_INTERNAL_ONLY_VITE_DEV_SERVER_LISTEN_ADDRESS: 0.0.0.0
+    
+    # Keep container running and responsive
+    stdin_open: true
+    tty: true
+    
+    # Restart policy for development
+    restart: unless-stopped
+    
+    # Set working directory explicitly
+    working_dir: /app

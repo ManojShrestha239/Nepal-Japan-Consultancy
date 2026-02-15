@@ -1,0 +1,28 @@
+# Development Dockerfile for Nepal-Japan Consultancy
+# Optimized for hot reload and live code updates
+
+# Use Node.js official image - Alpine variant for smaller size
+FROM node:22-alpine
+
+# Set working directory inside container
+WORKDIR /app
+
+# Install dependencies first (leverages Docker cache layers)
+# This layer is only rebuilt when package.json/package-lock.json changes
+COPY package*.json ./
+RUN npm install
+
+# Copy the entire project (excluding files in .dockerignore)
+# Placed after npm install so dependency installation is cached
+COPY . .
+
+# Expose the Vite dev server port
+EXPOSE 3000
+
+# Set environment to development
+ENV NODE_ENV=development
+
+# Run Vite dev server
+# --host 0.0.0.0 ensures the server is accessible from outside the container
+# Vite automatically watches for file changes when running in dev mode
+CMD ["npm", "run", "dev"]
